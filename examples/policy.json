@@ -1,0 +1,22 @@
+{
+  "organizationId": "example-tenant",
+  "deviceId": "example-server",
+  "revision": 1,
+  "exp": 0,
+  "profiles": [
+    {
+      "name": "initial-firmware",
+      "gpus": [
+        { "id": "DEMO:GPU-A", "firmware": "671bb4402ad5df4be149483ec589e0f9491473a2a4551fee2577d288ca7e2282" },
+        { "id": "DEMO:GPU-B", "firmware": "671bb4402ad5df4be149483ec589e0f9491473a2a4551fee2577d288ca7e2282" }
+      ]
+    }
+  ],
+  "caliptra": {
+    "role": "accelerator-0",
+    "stage": "fmc",
+    "identitySha256": "22b3508efc501fd526ec2581a057365ca9bba4e7ff3c04bb9b6c764569c5c3fc",
+    "referenceSha256": "60657bc6a589548561ce4c1359a16ed012e187bc74e9a006b4f05e51275ed412",
+    "minSvn": 3
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "@nawapower/hydraos-plugin-gpu-approval",
+  "version": "0.2.1",
+  "description": "Customer-approved GPU inventory and firmware at Hydra OS provisioning",
+  "author": "Nawa Power",
+  "repository": { "type": "git", "url": "git+https://github.com/nawa-power/hydra-gpu-approval.git" },
+  "license": "SEE LICENSE IN LICENSE",
+  "main": "./src/plugin.cjs",
+  "exports": {
+    ".": "./src/plugin.cjs",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "hydra-gpu-sign-policy": "./bin/sign-policy.cjs",
+    "hydra-gpu-check-return": "./bin/check-return.cjs"
+  },
+  "hydraos": { "id": "gpu-approval", "backend": ".", "enable": false },
+  "files": ["src", "bin", "examples", "test/*.cjs", "test/*.py", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "npm run test:unit && npm run test:host",
+    "test:unit": "node --test test/policy.test.cjs",
+    "test:host": "node test/prepare-host.cjs && node --test test/host.test.cjs",
+    "test:hardware": "node --test test/hardware.test.cjs"
+  },
+  "engines": { "node": ">=24.13.1 <25" },
+  "dependencies": { "jose": "6.2.19" },
+  "peerDependencies": {
+    "@hydrahost/plugin-sdk": "^1.0.0",
+    "@nestjs/common": "^11.0.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@hydrahost/plugin-sdk": "1.0.0",
+    "@nestjs/common": "11.2.7",
+    "@nestjs/core": "11.2.7",
+    "@ts-rest/core": "3.52.1",
+    "esbuild": "0.25.12",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "semver": "7.7.3",
+    "zod": "3.25.76"
+  }
+}
